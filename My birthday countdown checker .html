@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Birthday Party Countdown</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff9c4;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 480px;
+            background: #ffffff;
+            border: 3px solid #1e88e5;
+            border-radius: 16px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        button {
+            background: #1e88e5;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 26px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1565c0;
+        }
+
+        .box {
+            background: #e3f2fd;
+            border: 2px solid #1e88e5;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+            text-align: left;
+        }
+
+        .box h3 {
+            color: #0d47a1;
+            margin-top: 0;
+            margin-bottom: 6px;
+        }
+
+        .box p {
+            margin: 0;
+            color: #333333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Birthday party vountdown</h1>
+        <button onclick="checkCountdown()">Show party status</button>
+        <div class="box">
+            <h3>Missing details</h3>
+            <p id="missing">Click to see what all are left to buy</p>
+        </div>
+        <div class="box">
+            <h3>Greeting</h3>
+            <p id="greeting">Click to be greted</p>
+        </div>
+        <div class="box">
+            <h3>Days left</h3>
+            <p id="message">Click to see how many days are left</p>
+        </div>
+        <div class="box">
+            <h3>Countdown</h3>
+            <p id="countdown">Click the button to begin the countdown</p>
+        </div>
+    </div>
+    <script>
+        function checkCountdown() {
+            let friendName = "zara";    
+            let daysLeft = 3;       
+
+            let giftIdea = null;
+            let cakeFlavour;
+            let missingText = "Gift idea: " + giftIdea + " / Cake flavour: " + cakeFlavour;
+            document.getElementById("missing").innerHTML = missingText;
+
+            let hour = new Date().getHours();
+            let greetingText = "";
+            if (hour < 12) {
+                greetingText = "Good morning, " + friendName + "!";
+            } else if (hour < 17) {
+                greetingText = "Good afternoon, " + friendName + "!";
+            } else {
+                greetingText = "Good evening, " + friendName + "!";
+            }
+            document.getElementById("greeting").innerHTML = greetingText;
+
+            let messageText = "";
+            if (daysLeft == 0) {
+                messageText = "Today is the party!";
+            } else if (daysLeft == 1) {
+                messageText = "Tomorrow is the party!";
+            } else {
+                messageText = daysLeft + " days to go until the party!";
+            }
+            document.getElementById("message").innerHTML = messageText;
+
+            let day = daysLeft;
+            let countdownText = "";
+            while (day >= 1) {
+                countdownText += "Days left: " + day + " / ";
+                day--;
+            }
+            countdownText += "Party time!";
+            document.getElementById("countdown").innerHTML = countdownText;
+        }
+    </script>
+</body>
+
+</html>
